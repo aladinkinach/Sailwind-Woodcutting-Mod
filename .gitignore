@@ -1,0 +1,23 @@
+# Local build products and dependency assemblies
+/build/
+/bin/
+/obj/
+*.dll
+*.exe
+*.pdb
+*.rsp
+# Game and player-specific data
+*.log
+*.cfg
+*.save
+*.sav
+Sailwind_Data/
+BepInEx/
+# Local development tools
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+.DS_Store
+Thumbs.db

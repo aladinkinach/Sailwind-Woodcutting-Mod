@@ -1,0 +1,114 @@
+SAILWIND WOODCUTTING 0.2.2 — VERSÃO DE TESTES
+30/12/2026
+
+Código original BepInEx e compilador/instalador local para Windows.
+Não contém DLLs, modelos, texturas ou sons do Sailwind.
+Base: 0.2.1, cujos nove testes foram confirmados pelo jogador.
+
+INSTALAÇÃO
+1. Feche Sailwind e faça backup do save e cfg. Teste em cópia do save.
+2. Extraia os três arquivos numa NOVA pasta gravável, fora de plugins.
+3. Execute Compilar-e-instalar.cmd, espere "Compilation succeeded"
+   e responda S para instalar. O script não baixa nada.
+4. Confira "INSTALLATION SUCCEEDED". Se a compilação falhar, a DLL
+   instalada não será substituída; envie build/build.log.
+5. Inicie o jogo. Confira "Loading [Sailwind Woodcutting 0.2.2]" e
+   "Ready 0.2.2..." no log. Mantenha só uma DLL do mod em plugins.
+   O instalador tenta guardar a DLL anterior em build/, fora de plugins.
+
+CONFIGURAÇÃO
+BepInEx/config/local.aladin.sailwind.woodcutting.cfg
+
+[Woodcutting]
+  ChopSeconds = 6.6
+  WoodPerTree = 20
+  RegrowHours = 1
+  RegrowMinPlayerDistance = 200   (NOVO; metros)
+  TreeTypes = tree_*
+  EnableColliderlessTrees = true
+  ShowChopHint = true
+  MinNpcDistance = 50             (padrão; seu log mostra 200)
+  CrateSearchRadius = 2
+  PersistentTrees = true
+  ConfigRevision = 3
+
+[CargoWoodcutting]                (NOVA SEÇÃO)
+  WoodPerLumber = 12
+  WoodPerLogs = 20
+  WoodPerEmptySaltBarrel = 3
+
+Os valores já configurados são preservados (inclusive MinNpcDistance=200
+do seu log). 12 e 20 para lumber e logs são provisórios; 3 para barril
+de sal vazio foi aprovado. Faixa efetiva dos três novos rendimentos:
+1 a 48; 0 desativa a extensão, sem desabilitar eventual corte nativo.
+RegrowHours continua em horas DE JOGO; para 7 dias use 168.
+Com RegrowMinPlayerDistance=0, continua valendo a condição fora da visão.
+
+ALTERAÇÕES
+* Dica urbana: "No tree cutting in town". Notificação:
+  "Tree cutting is prohibited within town limits." A regra técnica
+  de NPCs não mudou e a distância continua no log.
+* Após RegrowHours, a árvore só reaparece a pelo menos
+  RegrowMinPlayerDistance do jogador E fora do campo da câmera
+  (inclui volume do tronco e copa). Se faltar câmera/posição, aguarda.
+  Verifica a cada 2 segundos reais. Registros vencidos mas pendentes
+  são preservados no save. Regeneração nunca gera lenha.
+  Ilhas realmente ausentes das cenas carregadas podem regenerar
+  naturalmente após o prazo, se o jogador estiver longe da referência
+  da ilha e a carga do save estiver estabilizada. Ilha apenas
+  desativada não é considerada descarregada.
+* Lumber (prefab 217, confirmado no Player(7).log) e barril de sal
+  vazio (385, tipo ShipItemSalt), com identificação exata do prefab e
+  instância. Carga de missão, item não comprado, preso, armazenado
+  ou barril cheio não são habilitados pela extensão.
+* Logs: o catálogo original será pesquisado e registrado no log.
+  Habilitação experimental apenas para nome exato "logs" ou
+  "wood logs", com componentes Good, ShipItem e SaveablePrefab.
+  Sem correspondência, nada é habilitado. Chip log (instrumento de
+  navegação) jamais é incluído pela extensão.
+* Novos itens reutilizam a rotina nativa do machado, incluindo
+  indicação, animação, validação de movimento, registro da lenha e
+  consumo do item. Não alteramos proteção de velocidade; corte com
+  barco em movimento precisa ser testado. A lenha segue a geração
+  nativa, não o preenchimento automático de caixas (que permanece
+  para árvores). Restrição urbana somente para árvores.
+* Rendimento e distribuição de lenha para árvores permanecem da 0.2.1.
+
+TESTES RECOMENDADOS (em cópia do save)
+1. Esvazie barril de sal, deixe-o livre no convés ou chão, sem caixa
+   nem fixação. Corte: 3 lenhas e consumo do barril. Cheio: não cortar.
+2. Lumber comprado e livre no convés: corte com barco parado.
+   Esperado: 12 lenhas e consumo do lumber. Confira se a lenha
+   permanece a bordo, pode ser usada e fica no save.
+   Repita navegando, observe "Item is moving" ou outro aviso.
+3. Confira o novo texto ao mirar árvore em cidade, inclusive à noite.
+4. Corte árvore fora da cidade. Após 1h de jogo, perto e olhando ou
+   de costas, ela continua cortada. A mais de 200 m, se enquadrada,
+   continua cortada; ao olhar para outro lado, deve regenerar.
+5. Salve e recarregue com árvore vencida mas próxima: deve continuar
+   cortada até satisfazer condições. Teste retorno à ilha, meia-noite
+   e ausência de duplicação de lenha.
+6. Confira o corte tradicional de outros objetos e árvores, 20 lenhas
+   distribuídas nas caixas, desempenho e salvamento.
+7. Envie Player.log completo, mesmo sem ter adquirido logs. As linhas
+   "Cargo prefab diagnostic:" irão identificar os modelos disponíveis.
+   O funcionamento de logs ainda não está confirmado.
+8. Após testes, considere RegrowHours=168 para uso normal.
+
+LOGS ÚTEIS
+  Ready 0.2.2 ... | regrow min player distance=200 ...
+  Cargo prefab diagnostic: index=... | name=...
+  Native cargo chop requested: ... | kind=... | wood=...
+  NPC restriction: ... | distance=...
+  Persistent tree records loaded: ... | eligible pending=...
+  Persistent tree records saved: ...
+  Restored cut tree: ... | wait for distance and off-screen
+  Tree regrown off-screen: ... | player distance=...
+  Tree regrowth accepted on restored off-screen scenery: ...
+  Tree regrowth eligible on unloaded island: ...
+
+REVISÃO
+Revisão estática contra membros da Assembly-CSharp fornecida e testes
+de modelo. Não foi possível compilar a DLL ou executar Sailwind neste
+ambiente. Os novos recursos só serão confirmados após compilação
+e testes no computador do jogador.

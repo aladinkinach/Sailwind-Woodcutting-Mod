@@ -1,2 +1,68 @@
-# Sailwind-Woodcutting
-Woodcutting and firewood production mod for Sailwind
+# Sailwind Woodcutting
+
+An experimental, unofficial BepInEx mod for Sailwind that lets players harvest firewood from trees and convert selected wooden cargo into firewood aboard their boats.
+
+**Current development version:** 0.2.2. This is a private development repository, not a public release. The source and build script are the exact files from the 0.2.2 test package. No Sailwind game assemblies, assets, or personal saves are included.
+
+## Features
+
+- Axe-based cutting of eligible trees, including verified trees without physical colliders.
+- 20 pieces of firewood per tree by default.
+- Automatic distribution of tree-harvested firewood into eligible nearby crates, including partially filled crates; excess firewood remains on the ground.
+- Native-style action hint and configurable protection of town areas based on NPC proximity.
+- Persistent cut-tree state and an in-game regrowth timer.
+- Discreet regrowth after the timer, with minimum player distance and an off-screen requirement (implemented; still under test in 0.2.2).
+- Native axe interaction for purchased lumber and empty salt barrels, including at sea. Lumber produces 12 pieces and an empty salt barrel produces 3 by default. Logs are identified and enabled by the mod's runtime checks, with a provisional yield of 20; actual cutting is not yet confirmed. Navigation chip logs are excluded.
+
+## Requirements and installation
+
+- A legitimate Windows installation of Sailwind.
+- BepInEx 5.x for the game's Mono/Unity runtime (5.4.23.5 was used in the development environment).
+- The installed game's managed assemblies and the Windows .NET Framework C# compiler. The build script references these locally; the repository does not redistribute them.
+
+1. Close Sailwind and back up your save and existing mod configuration.
+2. Download or clone the repository into a new writable directory outside the game's plugins folder.
+3. Run `Compilar-e-instalar.cmd`. If prompted, enter the path to your Sailwind installation. The script performs a local compilation and downloads nothing.
+4. After a successful compilation, select **S** to install or **N** to keep the compiled DLL for manual installation.
+5. Start Sailwind and confirm that the BepInEx log contains `Loading [Sailwind Woodcutting 0.2.2]` and `Ready 0.2.2`.
+
+The script builds `build/SailwindWoodcutting.dll` and installs it into `BepInEx/plugins/SailwindWoodcutting/`. Keep only one copy of the mod DLL in the plugins tree. If compilation fails, the previous installed DLL is not replaced. See the original Portuguese test-package guide, [LEIA-ME.txt](LEIA-ME.txt), and the current development notes below for later test results.
+
+## Configuration
+
+After running the mod, edit `BepInEx/config/local.aladin.sailwind.woodcutting.cfg` with the game closed. Existing user settings are preserved by 0.2.2.
+
+| Section | Setting | Default | Meaning |
+| --- | --- | ---: | --- |
+| Woodcutting | WoodPerTree | 20 | Firewood pieces per tree |
+| Woodcutting | RegrowHours | 1 | In-game hours; deliberately short for testing |
+| Woodcutting | RegrowMinPlayerDistance | 200 | Minimum distance in metres for visible-tree regrowth; the tree must also be off-screen |
+| Woodcutting | MinNpcDistance | 50 | Minimum distance in metres from an NPC when cutting trees; 0 disables the restriction |
+| Woodcutting | CrateSearchRadius | 2 | Radius in metres for automatic crate filling |
+| Woodcutting | ChopSeconds | 6.6 | Continuous axe-action time, in real seconds |
+| Woodcutting | TreeTypes | tree_* | Allowed tree-name patterns |
+| Woodcutting | EnableColliderlessTrees | true | Enable verified colliderless-tree targeting |
+| Woodcutting | ShowChopHint | true | Show contextual cutting hint |
+| Woodcutting | PersistentTrees | true | Save cut-tree state |
+| CargoWoodcutting | WoodPerLumber | 12 | Provisional firewood yield |
+| CargoWoodcutting | WoodPerLogs | 20 | Provisional firewood yield; cutting test pending |
+| CargoWoodcutting | WoodPerEmptySaltBarrel | 3 | Firewood yield from an empty salt barrel |
+
+The test configuration currently uses 50 m for town protection, 200 m for discreet regrowth, and one in-game hour of regrowth time. Seven in-game days correspond to 168 hours; the final production interval remains to be decided. The internal ConfigRevision is not intended for manual editing.
+
+## Test status and known issues
+
+- Version 0.2.1: all nine primary tests confirmed.
+- Version 0.2.2: nine of fifteen primary tests confirmed, including compilation, lumber and empty salt barrel yields, full salt barrel protection, cutting cargo aboard a stationary and moving boat, firewood persistence, the town-protection message and no noticeable FPS reduction in the reported tests.
+- Complementary tests confirmed use of cargo-derived firewood in a stove and disappearance of the original lumber after cutting.
+- Remaining: all five discreet-regrowth checks, actual logs cutting, and a specific test for duplicate cargo/firewood after save and reload.
+- Known issue under investigation: an axe may be released inside a tree trunk and become difficult to retrieve. No fix has been implemented yet.
+- The mod has not been validated across every game version or mod combination; use a backup save for testing.
+
+For detailed results and the full project history, see [Sailwind-Woodcutting-TODO.md](Sailwind-Woodcutting-TODO.md). See [CHANGELOG.md](CHANGELOG.md) for version highlights.
+
+## Development and feedback
+
+Use GitHub Issues for reproducible bugs and suggestions once community access has been approved. Include the mod version, Sailwind version, steps to reproduce, expected and actual behavior, and the relevant log lines. Remove personal information before sharing logs. Do not upload game assemblies or save files to this repository.
+
+The source is currently private. A distribution license and public release are pending the project owner's approval. Do not assume permission to redistribute the code or game assets.
