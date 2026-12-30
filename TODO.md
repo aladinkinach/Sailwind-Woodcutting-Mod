@@ -1,6 +1,6 @@
 # Sailwind Woodcutting — TO DO
 
-Available development source: 0.2.3 (compilation and runtime validation pending). Version 0.2.2 was compiled and run by the player; 9 of 15 tests confirmed, 6 unconfirmed. Version 0.2.1 retains all 9 confirmed tests, including nighttime town protection.
+Available development source: 0.2.3 (compilation and initial runtime validation confirmed; remaining tests pending). Version 0.2.2 was compiled and run by the player; 9 of 15 tests confirmed, 6 unconfirmed. Version 0.2.1 retains all 9 confirmed tests, including nighttime town protection.
 Last updated: 30 December 2026.
 
 **Development rule:** analyze results and present proposals to Aladin; await suggestions and explicit authorization before changing code or creating a new version. This document is a work list only.
@@ -9,8 +9,11 @@ Last updated: 30 December 2026.
 
 - [x] Set default RegrowHours to 168 in-game hours (seven days); preserve custom configuration and existing save handling. Existing configurations with 1 hour require a manual change to 168 for normal gameplay.
 - [x] Update the version to 0.2.3, translate documentation and the build prompt to English, preserve all other functionality.
-- [ ] Compile using legitimate local Sailwind, Unity and BepInEx dependencies; verify the build. No DLL or pre-release until successful.
-- [ ] Confirm startup and the default on a fresh configuration; confirm an existing configuration retains its custom interval.
+- [x] Compile using legitimate local Sailwind, Unity and BepInEx dependencies; verify the build (owner supplied the DLL, reported an empty build log; assembly and default verified).
+- [x] Startup confirmed by LogOutput(2).log: version 0.2.3; active RegrowHours=168, NPC distance=50, WoodPerTree=20, off-screen requirement enabled. Town restriction and colliderless-tree cut yielding 20 firewood confirmed. Cut recorded on day 382 at hour 13.896, eligible on day 389 at hour 13.896. Actual regrowth and persistence across reload remain to be tested.
+- [x] Upload verified binary to the private repository under dist/v0.2.3/.
+- [ ] Create a formal GitHub pre-release with the verified DLL as an asset.
+- [ ] Confirm the default on a fresh configuration; confirm an existing configuration retains its custom interval.
 - [ ] Run regression checks and the remaining 0.2.2 tests. Use RegrowHours = 1 for accelerated testing if desired; restore 168 afterward.
 
 ## Current summary — version 0.2.2 test baseline

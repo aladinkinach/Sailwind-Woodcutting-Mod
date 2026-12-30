@@ -1,11 +1,11 @@
 # Changelog
 
-## 0.2.3 — source update, validation pending
+## 0.2.3 — experimental build, initial validation complete
 
 - Changed the default `RegrowHours` from 1 to 168 in-game hours (seven days). Existing configuration values are preserved; set 168 manually when upgrading from the test configuration.
 - Updated the plugin version and startup banner to 0.2.3. No other gameplay logic or migration behavior changed.
 - Translated the project TODO and installation guide into English; the build script now uses Y/N for its installation prompt. Preserved historical test results and outstanding tasks.
-- Compilation and runtime verification of 0.2.3 are pending. No DLL or pre-release is published without a successful verified build.
+- Owner compiled the DLL; assembly and 168-hour default verified. Startup, town protection, colliderless tree cutting and yield of 20 verified in LogOutput(2).log. Actual regrowth and remaining tests are pending. The verified DLL is available in [dist/v0.2.3](dist/v0.2.3); a formal GitHub pre-release remains pending.
 
 ## 0.2.2 — development/testing
 

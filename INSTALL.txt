@@ -115,8 +115,10 @@ USEFUL LOG LINES
   Tree regrowth eligible on unloaded island: ...
 
 REVIEW
-0.2.2 compiled and ran on the player's computer. For 0.2.3, the
-source diff was reviewed; the complete legitimate dependencies and
-C# compiler are unavailable in the development environment, so no
-new DLL has been built or runtime tests performed. See the TODO
-for all confirmed and pending test results.
+0.2.2 and 0.2.3 compiled and ran on the owner's computer. The
+0.2.3 DLL and 168-hour default were verified, and initial startup,
+town protection and colliderless-tree cutting checks passed.
+The verified DLL is available at dist/v0.2.3/SailwindWoodcutting.dll.
+For manual installation, close the game and copy the DLL into
+BepInEx/plugins/SailwindWoodcutting/; keep only one copy of the mod.
+See TODO.md for remaining tests; a formal GitHub pre-release is pending.

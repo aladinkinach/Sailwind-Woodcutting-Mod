@@ -2,7 +2,7 @@
 
 An experimental, unofficial BepInEx mod for Sailwind that lets players harvest firewood from trees and convert selected wooden cargo into firewood aboard their boats.
 
-**Current development version:** 0.2.3 (source update; compilation and in-game validation pending). This is a private development repository, not a public release. Version 0.2.3 is based on the tested 0.2.2 source, with only the version and default regrowth interval changed. No Sailwind game assemblies, assets, or personal saves are included.
+**Current development version:** 0.2.3 (compiled; initial in-game checks passed; further tests pending). This is a private development repository, not a public release. Version 0.2.3 is based on the tested 0.2.2 source, with only the version and default regrowth interval changed. No Sailwind game assemblies, assets, or personal saves are included.
 
 ## Features
 
@@ -13,6 +13,10 @@ An experimental, unofficial BepInEx mod for Sailwind that lets players harvest f
 - Persistent cut-tree state and an in-game regrowth timer.
 - Discreet regrowth after the timer, with minimum player distance and an off-screen requirement (implemented; still under test in 0.2.2).
 - Native axe interaction for purchased lumber and empty salt barrels, including at sea. Lumber produces 12 pieces and an empty salt barrel produces 3 by default. Logs are identified and enabled by the mod's runtime checks, with a provisional yield of 20; actual cutting is not yet confirmed. Navigation chip logs are excluded.
+
+## Download the experimental build
+
+[Download SailwindWoodcutting.dll (v0.2.3)](dist/v0.2.3/SailwindWoodcutting.dll). This is the owner-compiled, verified binary in the private repository, not a GitHub Release asset. It may be installed manually in `BepInEx/plugins/SailwindWoodcutting/` with the game closed. Keep only one copy.
 
 ## Requirements and installation
 
@@ -52,7 +56,7 @@ The default is now seven in-game days (168 hours). Existing configuration files 
 
 ## Test status and known issues
 
-- Version 0.2.3: compilation, startup and regression testing are pending. No binary is provided until a successful build is verified.
+- Version 0.2.3: compilation, startup, active 168-hour interval, town restriction and a colliderless-tree cut yielding 20 firewood confirmed. Actual regrowth, remaining regression checks and earlier outstanding tests are pending.
 
 - Version 0.2.1: all nine primary tests confirmed.
 - Version 0.2.2: nine of fifteen primary tests confirmed, including compilation, lumber and empty salt barrel yields, full salt barrel protection, cutting cargo aboard a stationary and moving boat, firewood persistence, the town-protection message and no noticeable FPS reduction in the reported tests.
