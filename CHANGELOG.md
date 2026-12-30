@@ -28,4 +28,4 @@
 - Added contextual axe-action hints, persistent trees, urban cutting restriction and automatic storage in eligible empty crates.
 - Continued support for colliderless tree targeting.
 
-See [Sailwind-Woodcutting-TODO.md](Sailwind-Woodcutting-TODO.md) for the detailed historical testing and decisions.
+See [TODO.md](TODO.md) for the detailed historical testing and decisions.

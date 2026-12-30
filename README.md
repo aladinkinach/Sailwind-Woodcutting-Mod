@@ -22,11 +22,11 @@ An experimental, unofficial BepInEx mod for Sailwind that lets players harvest f
 
 1. Close Sailwind and back up your save and existing mod configuration.
 2. Download or clone the repository into a new writable directory outside the game's plugins folder.
-3. Run `Compilar-e-instalar.cmd`. If prompted, enter the path to your Sailwind installation. The script performs a local compilation and downloads nothing.
+3. Run `build-and-install.cmd`. If prompted, enter the path to your Sailwind installation. The script performs a local compilation and downloads nothing.
 4. After a successful compilation, select **Y** to install or **N** to keep the compiled DLL for manual installation.
 5. Start Sailwind and confirm that the BepInEx log contains `Loading [Sailwind Woodcutting 0.2.3]` and `Ready 0.2.3`.
 
-The script builds `build/SailwindWoodcutting.dll` and installs it into `BepInEx/plugins/SailwindWoodcutting/`. Keep only one copy of the mod DLL in the plugins tree. If compilation fails, the previous installed DLL is not replaced. See the English installation and testing guide, [LEIA-ME.txt](LEIA-ME.txt), and the current development notes below for later test results.
+The script builds `build/SailwindWoodcutting.dll` and installs it into `BepInEx/plugins/SailwindWoodcutting/`. Keep only one copy of the mod DLL in the plugins tree. If compilation fails, the previous installed DLL is not replaced. See the English installation and testing guide, [INSTALL.txt](INSTALL.txt), and the current development notes below for later test results.
 
 ## Configuration
 
@@ -61,7 +61,7 @@ The default is now seven in-game days (168 hours). Existing configuration files 
 - Known issue under investigation: an axe may be released inside a tree trunk and become difficult to retrieve. No fix has been implemented yet.
 - The mod has not been validated across every game version or mod combination; use a backup save for testing.
 
-For detailed results and the full project history, see [Sailwind-Woodcutting-TODO.md](Sailwind-Woodcutting-TODO.md). See [CHANGELOG.md](CHANGELOG.md) for version highlights.
+For detailed results and the full project history, see [TODO.md](TODO.md). See [CHANGELOG.md](CHANGELOG.md) for version highlights.
 
 ## Development and feedback
 

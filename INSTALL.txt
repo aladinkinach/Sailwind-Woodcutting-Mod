@@ -9,7 +9,7 @@ tests confirmed). Version 0.2.1 had all nine tests confirmed.
 INSTALLATION
 1. Close Sailwind and back up the save and cfg. Test on a copy.
 2. Extract the files to a NEW writable folder outside plugins.
-3. Run Compilar-e-instalar.cmd, wait for "Compilation succeeded"
+3. Run build-and-install.cmd, wait for "Compilation succeeded"
    and answer Y to install. The script downloads nothing.
 4. Check "INSTALLATION SUCCEEDED". If compilation fails, the installed
    DLL is not replaced; send build/build.log.
