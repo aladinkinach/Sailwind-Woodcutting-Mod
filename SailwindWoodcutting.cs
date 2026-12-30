@@ -14,7 +14,7 @@ using UnityEngine;
 
 namespace AladinMods
 {
-    [BepInPlugin("local.aladin.sailwind.woodcutting", "Sailwind Woodcutting", "0.2.2")]
+    [BepInPlugin("local.aladin.sailwind.woodcutting", "Sailwind Woodcutting", "0.2.3")]
     public sealed class Woodcutting : BaseUnityPlugin
     {
         private static Woodcutting instance;
@@ -104,8 +104,8 @@ namespace AladinMods
             woodCount = Config.Bind("Woodcutting", "WoodPerTree", 20, "Pieces of firewood per tree (1-48).");
             // BepInEx keeps old values. Migrate the previous default only once.
             configRevision = Config.Bind("Woodcutting", "ConfigRevision", 0, "Internal migration marker; do not edit.");
-            regrowHours = Config.Bind("Woodcutting", "RegrowHours", 1f,
-                "Elapsed IN-GAME hours to regrow (1 for test, 168 for 7 days). RegrowDays from older versions is no longer used.");
+            regrowHours = Config.Bind("Woodcutting", "RegrowHours", 168f,
+                "Elapsed IN-GAME hours to regrow (default 168 for 7 days; 1 for testing). RegrowDays from older versions is no longer used.");
             regrowMinPlayerDistance = Config.Bind("Woodcutting", "RegrowMinPlayerDistance", 200f,
                 "Minimum player distance in meters for visual regrowth after the in-game timer. Trees must also be outside the camera frustum.");
             lumberWood = Config.Bind("CargoWoodcutting", "WoodPerLumber", 12,
@@ -186,7 +186,7 @@ namespace AladinMods
                     cargoReady = true;
                 }
                 catch (Exception ex) { Logger.LogWarning("Cargo cutting unavailable: " + ex.Message); }
-                Logger.LogInfo("Ready 0.2.2. WoodPerTree=" + woodCount.Value + " | NPC distance=" + minNpcDistance.Value +
+                Logger.LogInfo("Ready 0.2.3. WoodPerTree=" + woodCount.Value + " | NPC distance=" + minNpcDistance.Value +
                     " | regrow hours=" + RegrowthHours().ToString("F2", CultureInfo.InvariantCulture) +
                     " | crate radius=" + crateRadius.Value + " | persistence=" + persistenceReady + " | hint=" + !hintFailed +
                     " | regrow min player distance=" + RegrowDistance() + " | off-screen required=True" +

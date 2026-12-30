@@ -1,95 +1,105 @@
 # Sailwind Woodcutting — TO DO
 
-Versão disponível: 0.2.2 (compilada e executada pelo jogador; 9 de 15 testes confirmados, 6 não confirmados). A 0.2.1 permanece com todos os seus 9 testes confirmados, inclusive bloqueio urbano à noite.  
-Última atualização: 30/12/2026
+Available development source: 0.2.3 (compilation and runtime validation pending). Version 0.2.2 was compiled and run by the player; 9 of 15 tests confirmed, 6 unconfirmed. Version 0.2.1 retains all 9 confirmed tests, including nighttime town protection.
+Last updated: 30 December 2026.
 
-**Regra de desenvolvimento:** analisar os resultados e apresentar propostas ao Aladin; aguardar sugestões e autorização expressa antes de alterar o código ou criar qualquer nova versão. Este documento é apenas uma lista de trabalho.
+**Development rule:** analyze results and present proposals to Aladin; await suggestions and explicit authorization before changing code or creating a new version. This document is a work list only.
 
-## Resumo atual — versão 0.2.2
+## Version 0.2.3 — authorized source update
 
-### Configuração atual de teste (atualizada pelo jogador)
+- [x] Set default RegrowHours to 168 in-game hours (seven days); preserve custom configuration and existing save handling. Existing configurations with 1 hour require a manual change to 168 for normal gameplay.
+- [x] Update the version to 0.2.3, translate documentation and the build prompt to English, preserve all other functionality.
+- [ ] Compile using legitimate local Sailwind, Unity and BepInEx dependencies; verify the build. No DLL or pre-release until successful.
+- [ ] Confirm startup and the default on a fresh configuration; confirm an existing configuration retains its custom interval.
+- [ ] Run regression checks and the remaining 0.2.2 tests. Use RegrowHours = 1 for accelerated testing if desired; restore 168 afterward.
 
-- WoodPerTree = 20 lenhas: padrão fixo aprovado pelo jogador, mantido até eventual implementação do rendimento proporcional ao tamanho do tronco.
-- MinNpcDistance = 50 m. O jogador alterou diretamente o .cfg, pois distâncias maiores estavam impedindo o corte das árvores. O valor anterior de 200 m permanece registrado somente como configuração histórica observada no Player(7).log; 50 m é o valor de teste atual, ainda não declarado definitivo.
-- RegrowMinPlayerDistance = 200 m: parâmetro independente, distância mínima da árvore ao jogador para regeneração discreta. Não foi solicitada alteração desta configuração.
-- Verificar em futuras sessões se 50 m protege adequadamente as áreas urbanas sem restringir excessivamente a coleta fora das cidades.
+## Current summary — version 0.2.2 test baseline
 
-### Alterações implementadas na 0.2.2 — validação em andamento
+### Current test configuration (updated by the player)
 
-- [x] Mensagens urbanas (nova mensagem confirmada pelo jogador): dica "No tree cutting in town" e notificação "Tree cutting is prohibited within town limits."; manter distância de NPC no log técnico.
-- [x] Regeneração discreta (implementação; teste pendente): após RegrowHours, manter árvore cortada até jogador estar a pelo menos 200 m e fora do campo visual; distância configurável por RegrowMinPlayerDistance = 200. Preservar estado pendente no save e evitar geração duplicada. A ilha realmente descarregada pode apresentar árvores elegíveis naturalmente quando voltar.
+- WoodPerTree = 20 pieces: fixed default approved by the player, retained until possible implementation of trunk-size-dependent yield.
+- MinNpcDistance = 50 m. The player edited the .cfg directly because larger distances prevented cutting trees. The previous 200 m is recorded only as historical configuration observed in Player(7).log; 50 m is the current test value, not yet declared final.
+- RegrowMinPlayerDistance = 200 m: independent setting, minimum distance from tree to player for discreet regrowth. No change requested.
+- In future sessions, verify whether 50 m adequately protects towns without excessively limiting gathering outside towns.
 
-### Conversão de madeira e recipientes a bordo (implementação experimental)
+### Changes implemented in 0.2.2 — validation in progress
 
-- [x] Lumber confirmado pelo Player(7).log: prefab 217, (47) lumber(Clone). Corte confirmado no jogo: 12 lenhas, rendimento provisório.
-- [x] Barril de sal vazio: prefab 385, ShipItemSalt e nome exato, 3 lenhas aprovadas. Rendimento confirmado no jogo; barril cheio não pode ser cortado.
-- [x] Identificação de logs confirmada pelo Player(8).log: prefab 205, nome 205 (35) logs, ShipItem=True, Good=True, SaveablePrefab=True, native wood=0, verified logs candidate=True. A 0.2.2 já reconhece o item pelo diagnóstico em execução. Chip log M/E (92/93) excluídos.
-- [ ] Testar corte de logs no jogo (rendimento configurado provisório 20 lenhas); ainda não houve teste de uma instância comprada.
-- [x] Corte de madeira a bordo confirmado com barco parado e durante navegação; lenha permanece após recarregar o save. Fluxo nativo reutilizado, sem modificar a proteção de movimento ou enchimento automático de caixas para esses itens.
-- [x] Lenha gerada a bordo utilizada e consumida no fogão, confirmado pelo jogador.
-- [x] Consumo da carga original (lumber) confirmado: o item desapareceu após o corte.
-- [ ] Ausência de duplicação da lenha/carga não confirmada; validar contagem e persistência após salvar/recarregar.
+- [x] Town messages (new message confirmed by the player): hint "No tree cutting in town" and notification "Tree cutting is prohibited within town limits."; retain NPC distance in the technical log.
+- [x] Discreet regrowth (implemented; test pending): after RegrowHours, keep the tree cut until the player is at least 200 m away and the tree is outside the field of view; configurable distance RegrowMinPlayerDistance = 200. Preserve pending state in the save and avoid duplicate generation. A genuinely unloaded island may naturally show eligible trees upon return.
 
-### Implementado e confirmado
+### Conversion of wood and containers aboard (experimental implementation)
 
-- [x] Corte com e sem collider e remoção visual sem esconder árvores vizinhas.
-- [x] Dica nativa Chop tree.
-- [x] Preenchimento automático de caixa vazia.
-- [x] Persistência das árvores cortadas ao recarregar o save na 0.2.0.
-- [x] Sem perda perceptível de FPS relatada na 0.2.0.
-- [x] Bloqueio em cidades mesmo à noite, na 0.2.1.
-- [x] Produção efetiva de 20 lenhas por árvore, na 0.2.1.
-- [x] Preenchimento de caixas parcialmente ocupadas, na 0.2.1.
-- [x] Distribuição entre múltiplas caixas e excedente no chão, na 0.2.1.
-- [x] Regeneração após uma hora de jogo, na 0.2.1.
-- [x] Persistência das árvores cortadas após recarregar o save, na 0.2.1.
-- [x] Persistência das lenhas dentro das caixas após salvar e recarregar na 0.2.1.
-- [x] Utilização das lenhas nos fogões.
-- [x] Corte permitido fora da área urbana protegida.
-- [x] Ausência de redução perceptível de FPS na 0.2.1.
+- [x] Lumber confirmed by Player(7).log: prefab 217, (47) lumber(Clone). Cutting confirmed in game: 12 pieces, provisional yield.
+- [x] Empty salt barrel: prefab 385, ShipItemSalt and exact name, 3 pieces approved. Yield confirmed in game; full barrel cannot be cut.
+- [x] Logs identification confirmed by Player(8).log: prefab 205, name 205 (35) logs, ShipItem=True, Good=True, SaveablePrefab=True, native wood=0, verified logs candidate=True. 0.2.2 already recognizes the item in runtime diagnostics. Chip log M/E (92/93) excluded.
+- [ ] Test cutting logs in game (provisional configured yield 20 pieces); no purchased instance has been tested yet.
+- [x] Cutting wood aboard confirmed both while stationary and underway; firewood remains after reloading the save. Native workflow reused, without changing movement protection or automatic crate filling for these items.
+- [x] Firewood generated aboard used and consumed in a stove, confirmed by the player.
+- [x] Original cargo (lumber) consumption confirmed: the item disappeared after cutting.
+- [ ] Absence of firewood/cargo duplication unconfirmed; verify counts and persistence after saving/reloading.
 
-### Testes complementares (além dos checklists das versões)
-- [ ] Casos específicos adicionais: regeneração ao atravessar meia-noite, retorno à ilha, ausência de duplicação de lenha, interações originais. Testar também a regra de distância/visão já implementada na 0.2.2.
+### Implemented and confirmed
 
-### Nova pendência — machado preso no tronco
+- [x] Cutting trees with and without colliders, and visual removal without hiding neighboring trees.
+- [x] Native Chop tree hint.
+- [x] Automatic filling of an empty crate.
+- [x] Persistence of cut trees after reloading the save in 0.2.0.
+- [x] No noticeable FPS loss reported in 0.2.0.
+- [x] Town protection even at night, in 0.2.1.
+- [x] Actual yield of 20 pieces per tree, in 0.2.1.
+- [x] Filling partially occupied crates, in 0.2.1.
+- [x] Distribution across multiple crates and excess on the ground, in 0.2.1.
+- [x] Regrowth after one in-game hour, in 0.2.1.
+- [x] Persistence of cut trees after reloading the save, in 0.2.1.
+- [x] Persistence of firewood in crates after saving and reloading in 0.2.1.
+- [x] Use of firewood in stoves.
+- [x] Cutting permitted outside the protected town area.
+- [x] No noticeable FPS reduction in 0.2.1.
 
-- [ ] Investigar prevenção de penetração/soltura do machado no collider de árvore. Jogador relatou conseguir largar o machado dentro do tronco, mas a caixa de colisão interceptou a tentativa de recuperá-lo. Investigar o tratamento de colisões do objeto enquanto segurado, a rotina nativa de largar/soltar e a priorização do raycast de interação. Proposta inicial: testar a sobreposição do volume real do machado com colliders sólidos de árvores antes de permitir soltura; se houver sobreposição, manter na mão e explicar com mensagem contextual. Avaliar também limitar/recuar a posição do machado segurado diante do tronco, para atender ao pedido de não permitir que entre na árvore. Não alterar camadas de colisão globais nem adicionar colliders físicos a árvores decorativas; preservar animação, alcance e corte com/sem collider. Testar soltura junto ao tronco, soltura normal, recuperação, corte e FPS. Causa e solução ainda não verificadas; apresentar a proposta ao jogador antes de modificar código.
+### Complementary tests (in addition to the version checklists)
 
-### Futuro
+- [ ] Additional specific cases: regrowth across midnight, return to the island, absence of duplicated firewood, original interactions. Also test the distance/visibility rule already implemented in 0.2.2.
 
-- [ ] Rendimento proporcional ao tamanho do tronco (coletar medidas nos logs).
-- [x] Padrão fixo WoodPerTree = 20 lenhas aprovado; não alterar até disponibilizar rendimento proporcional.
-- [ ] Definir configuração final de regeneração (168 horas de jogo sugeridas) e distância urbana após testes.
+### New outstanding issue — axe stuck in trunk
 
-As seções abaixo mantêm o histórico técnico e das decisões; os itens deste resumo representam o estado atual.
+- [ ] Investigate preventing axe penetration/release inside a tree collider. The player reported being able to drop the axe inside a trunk, but the collider intercepted retrieval. Investigate collision handling while the item is held, native dropping/release routine and interaction raycast priority. Initial proposal: test overlap of the actual axe volume with solid tree colliders before allowing release; if overlapping, keep it in hand and show a contextual message. Also evaluate limiting/retracting the held axe position in front of the trunk, to address the request to prevent entry into the tree. Do not change global collision layers or add physical colliders to decorative trees; preserve animation, range and cutting with/without colliders. Test release beside the trunk, normal release, recovery, cutting and FPS. Cause and solution are unverified; present the proposal to the player before modifying code.
 
-## Novas solicitações — implementadas na 0.2.0, aguardando testes
+### Future
 
-- [x] **Indicação contextual de corte (aparecimento confirmado pelo jogador na 0.2.0).** Ao apontar para uma árvore elegível com o machado na mão, mostrar a indicação original de interação do Sailwind (figura do mouse com botão direito destacado e texto descritivo), semelhante à de uma caixa com a ação de abrir. Sugestão de texto: “Chop tree”. Na DLL fornecida, confirmou-se que `LookUI.ShowRicon()` usa o ícone nativo e `controlsText` é um TextMesh; o jogo já mostra “cut” para o machado. Proposta: integrar ao fim de `GoPointer.LateUpdate` e reutilizar esse sistema, respeitando as configurações de dicas do jogo e priorizando os alvos nativos. A indicação exigirá detecção contínua, mas não se deve executar a varredura global dos MeshCombiners a cada quadro; manter cache por cena, atualizar quando necessário e evitar logs por quadro. Ocultar a indicação quando não houver alvo válido ou o machado não estiver equipado.
-- [ ] **Distância mínima de NPCs.** Acrescentar parâmetro configurável para impedir o corte de árvores perto de NPCs, reduzindo o corte no centro das cidades e aumentando o realismo. Nome sugerido: `MinNpcDistance`, em metros. **Valor padrão aprovado: `0` metros (restrição desativada por padrão).** O jogador poderá configurar uma distância positiva posteriormente. A DLL confirma classes de NPCs como `NPCAnimations`, `NPCPlayerCol`, `Shopkeeper` e `PortDude`. Proposta: registrar apenas NPCs ativos na cena, eliminar duplicatas e calcular distância horizontal do tronco ao NPC mais próximo, verificando ao iniciar e concluir o corte. Nenhuma busca de NPC quando o valor for zero; confirmar cobertura dos NPCs no jogo. Usar indicação contextual de bloqueio se a integração nativa permitir. A regra é por proximidade, não por limites administrativos da cidade.
+- [ ] Yield proportional to trunk size (collect measurements in logs).
+- [x] Fixed default WoodPerTree = 20 approved; retain until proportional yield is implemented.
+- [x] Default regrowth interval decided: 168 in-game hours in 0.2.3.
+- [ ] Final town-protection distance after testing.
 
-## Balanceamento e transporte (decisões/pendências)
+The sections below retain the technical and decision history; the items in this summary represent the current state. Earlier unchecked items are retained as historical records and may have been confirmed in later sections.
 
-- [x] **Produção de lenha por árvore — 20 unidades confirmadas na 0.2.1.** Um barril cortado fornece seis unidades; a árvore deve fornecer quatro vezes essa quantidade, reduzindo a necessidade de derrubar árvores. Implementado na 0.2.0: `WoodPerTree = 24` como padrão, limite 48. Migração única do valor antigo de 5 para 24; outros valores personalizados são preservados. Aguardar teste no jogo. Aladin posteriormente decidiu reduzir para 20, alinhando o rendimento à capacidade da caixa de 20 espaços. Na versão existente, alterar WoodPerTree = 20 no cfg; na 0.2.1, implementado padrão 20 com migração única do padrão anterior (24 ou 5), preservando outros valores personalizados.
-- [x] **Caixa vazia já existente — preenchimento automático confirmado pelo jogador na 0.2.0.** O jogador leva uma caixa vazia até a árvore. Se houver uma caixa elegível próxima, depositar a lenha nela automaticamente até sua capacidade; deixar o excedente no chão. Se não houver caixa, deixar toda a lenha no chão. Não gerar uma caixa nova do nada. Investigação da DLL: `CrateInventory.InsertItem(ShipItem)` registra o vínculo de salvamento com a caixa; a rotina nativa aguarda o fim do quadro antes da inserção. A interface usa capacidades de 8, 12, 20 ou 30 espaços, conforme o modelo. Implementado na 0.2.0: usar apenas a caixa vazia, aberta/deslacrada e pertencente ao jogador mais próxima do tronco, dentro de 2 m configuráveis; respeitar a capacidade real, deixar o excedente no chão e não inserir em caixas de modelo desconhecido. O jogador confirmou que uma caixa inteiramente vazia recebe a lenha; qualquer item na caixa impede o preenchimento, conforme a regra implementada. Confirmar a quantidade, o excedente e a persistência pelo teste de jogo. Decisão aprovada: opção 3, aceitar qualquer caixa parcialmente preenchida com espaço livre, mesmo com itens diferentes de lenha. Preservar os itens e preencher todas as caixas elegíveis dentro do raio configurável, por ordem crescente de distância ao tronco, respeitando a capacidade de cada uma e deixando somente o excedente final no chão. Implementado na 0.2.1 sob autorização expressa; teste de caixas parcialmente ocupadas e distribuição entre múltiplas caixas com excedente no chão confirmado pelo jogador.
-- [ ] **Produção proporcional ao porte da árvore — ideia aprovada para estudo futuro.** A malha original do tronco está acessível mesmo nas árvores sem collider; é viável registrar altura, dimensões e escala para calibrar uma medida aproximada do porte. Manter 24 unidades fixas inicialmente e coletar medidas no log de cortes, sem ativar ainda o rendimento variável. Sugestões discutidas, não valores definitivos: pequena 12, média 24, grande 36, muito grande 48. Considerar impacto na quantidade de itens físicos, no transporte e na economia do jogo.
+## New requests — implemented in 0.2.0, awaiting tests (historical)
 
-## Pendências técnicas anteriores
+- [x] **Contextual cutting hint (appearance confirmed by the player in 0.2.0).** When pointing at an eligible tree while holding the axe, show Sailwind's original interaction hint (mouse icon with right button highlighted and descriptive text), similar to opening a crate. Suggested text: “Chop tree”. The supplied DLL confirmed that `LookUI.ShowRicon()` uses the native icon and `controlsText` is a TextMesh; the game already shows “cut” for the axe. Proposal: integrate at the end of `GoPointer.LateUpdate`, reuse this system, respect game hint settings and prioritize native targets. The hint requires continuous detection, but avoid global MeshCombiner scans every frame; maintain scene cache, update on demand and avoid per-frame logs. Hide the hint when no valid target exists or the axe is not equipped.
+- [ ] **Minimum NPC distance.** Add a configurable parameter to prevent cutting near NPCs, reducing cutting in town centers and improving realism. Suggested name: `MinNpcDistance`, in meters. **Originally approved default: `0` meters (restriction disabled by default).** The player can configure a positive distance later. DLL confirms NPC classes including `NPCAnimations`, `NPCPlayerCol`, `Shopkeeper` and `PortDude`. Proposal: register only active NPCs in the scene, remove duplicates and calculate horizontal distance from trunk to nearest NPC, checking at start and end of cutting. No NPC search when the value is zero; confirm NPC coverage in game. Use contextual restriction hint if native integration permits. This is a proximity rule, not actual administrative town limits.
 
-- [x] Identificar árvores que não possuem collider sólido: confirmado em 0.1.5 no `Player(5).log`, após correção manual do erro de compilação CS0136 (variável contact redeclarada). Três ciprestes sem collider foram detectados geometricamente, desapareceram e geraram cinco unidades de lenha cada. Na primeira varredura havia 17 candidatos sem collider; o log registrou 16 e 15 nas varreduras seguintes. A detecção não acrescenta collider físico. Outras ilhas e tipos ainda podem exigir testes. A correção manual foi incorporada ao código da 0.2.0.
-- [ ] Persistência das árvores cortadas e sua regeneração entre sessões e recarregamentos de ilhas. A versão 0.1.5 era restrita à cena carregada; a 0.2.0 comprovou a persistência no carregamento do save (5 registros, 5 remoções reaplicadas). Ainda falta confirmar a regeneração e o retorno à ilha. A DLL confirma que `GameState.modData` é um Dictionary<string,string> serializado no próprio save por `SaveContainer.modData`; `SaveLoadManager.SaveModData` e `LoadModData` são pontos de integração. Proposta: armazenar apenas chave exclusiva do mod, identificar cada árvore pela ilha, hierarquia e coordenadas locais estáveis, guardar dia do corte e reaplicar a remoção ao carregar a ilha antes dos 7 dias. Reaplicar apenas remoção visual, sem gerar lenha novamente; ao retornar após o prazo, restaurar a árvore. Testar save/load, troca de slots e deslocamento entre ilhas em cópia de segurança.
-- [ ] Verificar salvamento, recarregamento e uso da lenha produzida em fogões, caso ainda não tenham sido testados expressamente.
+## Balance and transport (decisions/outstanding tasks)
 
-## Funcionalidades confirmadas
+- [x] **Firewood yield per tree — 20 confirmed in 0.2.1.** A cut barrel gives six pieces; a tree should give four times as much, reducing the need to fell trees. Implemented in 0.2.0: `WoodPerTree = 24` by default, cap 48. One-time migration of old default 5 to 24; other custom values preserved. Await in-game test. Aladin later decided to reduce it to 20, matching a 20-slot crate. In the existing version, change WoodPerTree = 20 in the cfg; 0.2.1 implemented default 20 with one-time migration of old defaults (24 or 5), retaining other custom values.
+- [x] **Existing empty crate — automatic filling confirmed by the player in 0.2.0.** The player takes an empty crate to a tree. If an eligible crate is nearby, deposit firewood automatically up to capacity; excess stays on the ground. If no crate exists, leave it all on the ground. Do not spawn a new crate out of nowhere. DLL investigation: `CrateInventory.InsertItem(ShipItem)` records the save link to the crate; the native routine waits for the end of the frame before inserting. The interface uses capacities of 8, 12, 20 or 30 slots depending on model. Implemented in 0.2.0: only the nearest empty, open/unsealed, player-owned crate within a configurable 2 m of the trunk; respect actual capacity, leave excess on the ground and never insert into unknown crate models. The player confirmed an entirely empty crate receives firewood; any item prevents filling, as implemented. Verify counts, excess and persistence in game. Approved decision: option 3, accept any partially filled crate with free space, even with non-firewood items. Preserve the items and fill all eligible crates in the configurable radius, nearest trunk first, respecting each capacity and leaving only final excess on the ground. Implemented in 0.2.1 with express authorization; partially occupied crates, distribution across multiple crates and excess on ground confirmed by the player.
+- [ ] **Yield proportional to tree size — idea approved for future study.** The original trunk mesh is accessible even for colliderless trees; height, dimensions and scale can be logged to calibrate approximate size. Initially retain fixed 24 pieces (historical proposal) and collect measurements in cutting logs, without enabling variable yield. Discussed suggestions, not final values: small 12, medium 24, large 36, very large 48. Consider physical item count, transportation and game economy.
 
-- [x] Corte de árvores com collider e geração de cinco unidades de lenha.
-- [x] Reconhecimento dos tipos `tree_fat` e `tree_fat_002`, com wildcards configuráveis.
-- [x] Remoção visual da árvore cortada, preservando as árvores vizinhas, com separação dos grupos de malhas do jogo.
-- [x] Sem redução perceptível de FPS durante o teste relatado pelo usuário da versão 0.1.4.
-- [x] As funcionalidades anteriores permaneceram inalteradas nos testes relatados.
-- [x] Corte e remoção visual de três árvores sem collider, na versão 0.1.5 corrigida manualmente: 15 lenhas ao todo, conforme o log e o relato do jogador.
+## Earlier technical outstanding tasks
 
-## Configuração da nova versão 0.2.0
+- [x] Identify trees without solid colliders: confirmed in 0.1.5 in `Player(5).log`, after manual correction of compilation error CS0136 (redeclared contact variable). Three colliderless cypresses were geometrically detected, disappeared and generated five pieces each. First scan found 17 colliderless candidates; subsequent scans recorded 16 and 15. Detection adds no physical collider. Other islands and types may need further tests. Manual fix incorporated into 0.2.0.
+- [ ] Cut-tree persistence and regrowth between sessions and island reloads. 0.1.5 was limited to loaded scenes; 0.2.0 proved persistence on save load (5 records, 5 removals reapplied). Regrowth and return to island remained to be confirmed at this stage. DLL confirms `GameState.modData` is a Dictionary<string,string> serialized in the save by `SaveContainer.modData`; `SaveLoadManager.SaveModData` and `LoadModData` are integration points. Proposal: store only the mod's exclusive key, identify each tree using island, hierarchy and stable local coordinates, store cutting day and reapply removal when loading the island before 7 days. Reapply visual removal only, without spawning firewood again; return after the interval to restore tree. Test save/load, slot switching and travel between islands on a backup.
+- [ ] Verify saving, reloading and use of generated firewood in stoves, if not yet explicitly tested.
+
+## Confirmed functionality
+
+- [x] Cutting trees with colliders and generating five pieces of firewood.
+- [x] Recognizing `tree_fat` and `tree_fat_002`, using configurable wildcards.
+- [x] Visual removal of cut tree, preserving neighboring trees, by separating game mesh groups.
+- [x] No noticeable FPS decrease during the user's reported 0.1.4 test.
+- [x] Previous features remained unchanged during reported tests.
+- [x] Cutting and visual removal of three colliderless trees in manually corrected 0.1.5: 15 pieces total, per log and player report.
+
+## Configuration of version 0.2.0
 
 ```ini
 ChopSeconds = 6.6
@@ -104,42 +114,42 @@ PersistentTrees = true
 ConfigRevision = 2
 ```
 
-## Testes pendentes da 0.2.0
+## Outstanding tests of 0.2.0 (historical)
 
-- [x] Compilar no computador do jogador e confirmar versão 0.2.0 no log. Player(6).log e LogOutput(1).log confirmam inicialização com 24 lenhas, NPC=0, caixa=2 m, persistência e dica ativadas.
-- [ ] Verificar 24 peças de lenha, corte de árvores com e sem collider, desaparecimento e vizinhas.
-- [x] Verificar aparecimento do ícone nativo "Chop tree": confirmado pelo usuário.
-- [ ] Confirmar desaparecimento da dica ao retirar a mira e interação com objetos normais.
-- [x] Caixa vazia: preenchimento automático confirmado pelo usuário. Caixa com um item recebe zero lenhas, conforme implementação.
-- [ ] Verificar capacidade, excedente no chão, retirada de lenha e uso no fogão.
-- [x] Carregar o save e reaplicar remoção das árvores: os dois logs confirmam 5 registros carregados no slot 2 e 5 árvores removidas na ilha 15 (dia de corte 382), sem geração de lenha registrada na restauração.
-- [ ] Confirmar preservação das lenhas nas caixas/chão, retorno à ilha e regeneração após sete dias de jogo. Testar em cópia de segurança.
-- [ ] Testar distância de NPC com valor positivo; retornar a 0.
-- [x] Observar FPS: jogador não percebeu redução na versão 0.2.0.
-- [ ] Coletar diagnósticos do tamanho das árvores.
+- [x] Compile on the player's computer and confirm version 0.2.0 in the log. Player(6).log and LogOutput(1).log confirm startup with 24 pieces, NPC=0, crate=2 m, persistence and hint enabled.
+- [ ] Verify 24 pieces, cutting trees with and without colliders, disappearance and neighboring trees.
+- [x] Verify native "Chop tree" icon appears: confirmed by user.
+- [ ] Confirm hint disappears when aiming away and interactions with normal objects.
+- [x] Empty crate: automatic filling confirmed by user. A crate with one item receives zero firewood, as implemented.
+- [ ] Verify capacity, excess on ground, withdrawing firewood and using it in stove.
+- [x] Load save and reapply tree removal: both logs confirm 5 records loaded in slot 2 and 5 trees removed on island 15 (cut day 382), with no recorded firewood generation during restoration.
+- [ ] Confirm preservation of firewood in crates/on ground, return to island and regrowth after seven game days. Test on backup.
+- [ ] Test NPC distance with a positive value; return to 0.
+- [x] Observe FPS: player noticed no decrease in version 0.2.0.
+- [ ] Collect tree-size diagnostics.
 
-A 0.2.0 foi criada sob autorização expressa do Aladin. Revisão estática de sintaxe lexical, referências da DLL e integridade do ZIP realizada. O ambiente não dispõe do compilador C# nem das bibliotecas completas do jogo: não foi feita compilação real nem execução. O tamanho variável de produção fica em estudo; apenas a medição aproximada do tronco foi adicionada.
+0.2.0 was created with Aladin's express authorization. Static review of lexical syntax, DLL references and ZIP integrity performed. The environment lacked a C# compiler and complete game libraries: no real compilation or execution took place. Variable yield by size remains for study; only approximate trunk measurement was added.
 
-## Resultado dos testes de 30/12/2026
+## Test results of 30 December 2026
 
-O jogador relatou que aparentemente tudo está certo. Player(6).log e LogOutput(1).log mostram a versão correta e nenhum erro atribuído diretamente ao Woodcutting. Confirmadas as cinco remoções reaplicadas: tree_fat_002, tree_fat (13), tree_cypress (2), tree_cypress (12) e tree_cypress (16). Os logs desta sessão não contêm novos eventos de corte ou inserção em caixas; falta confirmar esses resultados individualmente, a dica visual e o rendimento. Nenhuma nova versão do mod foi criada.
+The player reported that everything apparently worked. Player(6).log and LogOutput(1).log show the correct version and no errors directly attributed to Woodcutting. Five reapplied removals confirmed: tree_fat_002, tree_fat (13), tree_cypress (2), tree_cypress (12) and tree_cypress (16). Session logs contain no new cutting or crate insertion events; individual verification of those results, visual hint and yield remained. No new mod version was created.
 
-### Confirmação posterior do jogador
+### Subsequent player confirmation
 
-O ícone Chop tree apareceu; a caixa vazia recebeu a lenha, enquanto a caixa com qualquer item não recebeu nada e toda a lenha foi para o chão. Não percebeu redução de FPS. Manter a versão 0.2.0 enquanto discutimos a política de preenchimento de caixas parcialmente ocupadas.
+The Chop tree icon appeared; an empty crate received firewood, while a crate with any item received none and all firewood went to ground. No FPS drop noticed. Retain version 0.2.0 while discussing filling partially occupied crates.
 
-## Decisões de balanceamento e configuração de teste (30/12/2026)
+## Balance decisions and test configuration (30 December 2026)
 
-- [x] Preencher qualquer caixa com espaço disponível, independentemente do tipo de item que já contém (opção 3 aprovada). Ex.: caixa de 20 espaços com 3 itens recebe 17 lenhas; 3 produzidas ficam no chão. Não remover os itens originais. Aladin também aprovou preencher múltiplas caixas dentro de 2 m, da mais próxima à mais distante, até esgotar as 20 lenhas ou os espaços disponíveis. Ex.: se a primeira tiver 8 espaços livres e a segunda 10, distribuir 8 e 10 e deixar 2 no chão.
-- [x] Rendimento fixo de 20 lenhas por árvore, novo padrão aprovado; a versão 0.2.0 permite mudar WoodPerTree de 24 para 20 diretamente no cfg.
-- [ ] Teste de proximidade de NPCs com MinNpcDistance = 50 metros. Pode ser executado já na versão 0.2.0 pelo cfg. Distância definitiva fica a definir após teste; o padrão anteriormente aprovado era 0.
-- [x] Regeneração após uma hora confirmada na 0.2.1. Investigação na DLL confirmou que Sun.sun.globalTime é um campo float público (relógio global do jogo em horas); Sun.Update subtrai 24 e incrementa GameState.day na mudança de dia. Proposta: guardar dia e hora, medir tempo decorrido do jogo como dia × 24 + hora, adicionar configuração em horas (1 para teste, 168 para 7 dias). Aladin confirmou uma hora **dentro do jogo**, não uma hora real. A configuração definitiva poderá ser 168 horas (sete dias de jogo); 1 hora será usada no teste. A versão 0.2.0 guarda apenas dia inteiro e RegrowDays tem mínimo efetivo de 1; não basta colocar fração no cfg. Considerar migração dos registros antigos que não possuem horário exato; testar em cópia do save.
+- [x] Fill any crate with available space, regardless of existing item type (option 3 approved). Example: a 20-slot crate with 3 items receives 17 pieces; 3 remain on ground. Do not remove original items. Aladin also approved filling multiple crates within 2 m, nearest first, until the 20 pieces or available slots run out. Example: first crate 8 slots, second 10; distribute 8 and 10, leave 2 on ground.
+- [x] Fixed yield of 20 pieces per tree, new approved default; 0.2.0 allows changing WoodPerTree from 24 to 20 in cfg.
+- [ ] Test NPC proximity with MinNpcDistance = 50 meters. Can already be tested in 0.2.0 via cfg. Final distance to be determined after testing; previous approved default was 0.
+- [x] Regrowth after one hour confirmed in 0.2.1. DLL investigation confirmed Sun.sun.globalTime is a public float (global game clock in hours); Sun.Update subtracts 24 and increments GameState.day on day rollover. Proposal: store day and hour, measure elapsed game time as day × 24 + hour, add hours setting (1 for test, 168 for 7 days). Aladin confirmed one hour **in game**, not real time. Final configuration could be 168 hours (seven in-game days); test uses 1 hour. 0.2.0 only stores integer day and RegrowDays has an effective minimum of 1; a fraction in cfg is insufficient. Consider migrating old records without exact time; test on backup save.
 
-Nenhuma alteração no código ou nova versão até autorização expressa.
+No code changes or new version until express authorization.
 
-## Versão 0.2.1 — implementada em 30/12/2026
+## Version 0.2.1 — implemented 30 December 2026
 
-Autorização expressa recebida. Código criado a partir do pacote 0.2.0 já testado. A 0.2.1 foi instalada e testada pelo jogador; resultados específicos registrados abaixo.
+Express authorization received. Code based on the already tested 0.2.0 package. 0.2.1 installed and tested by the player; specific results recorded below.
 
 ```ini
 ChopSeconds = 6.6
@@ -154,125 +164,121 @@ PersistentTrees = true
 ConfigRevision = 3
 ```
 
-Implementado:
-- Todas as caixas compradas e deslacradas, com espaços livres dentro do raio, recebem lenha por ordem de distância; conteúdo original preservado. Excedente no chão.
-- Registro de hora global + dia do jogo; RegrowHours substitui RegrowDays. Intervalo de teste 1 hora de jogo; 168 para sete dias.
-- A migração do formato de salvamento preserva o índice antigo com o dia e grava horário em chave exclusiva adicional. Para árvores antigas sem hora, utiliza o último horário plausível do dia de corte ou a hora atual se cortadas no mesmo dia. Registros antigos vencidos podem fazer árvores reaparecer sob o prazo de teste, sem produzir lenha.
-- Migração única dos padrões prévios 24/5 para 20 e NPC 0 para 50, preservando outros valores.
+Implemented:
+- All purchased, unsealed crates with free slots within radius receive firewood in distance order; original contents preserved. Excess on ground.
+- Global game hour + day recorded; RegrowHours replaces RegrowDays. Test interval 1 in-game hour; 168 for seven days.
+- Save-format migration preserves old day index and writes time to an additional exclusive key. Old trees without time use last plausible hour of cut day or current hour if cut on same day. Old expired records may allow trees to reappear under the test interval, without spawning firewood.
+- One-time migration of previous defaults 24/5 to 20 and NPC 0 to 50, preserving other values.
 
-Testes específicos ainda pendentes:
-- [x] Jogador relatou funcionamento da 0.2.1 após instalação. Ainda não enviou o log desta versão.
-- [x] Preenchimento de caixas parcialmente ocupadas e distribuição entre múltiplas caixas com excedente no chão confirmados pelo jogador (não foram fornecidas as contagens por caixa do teste).
-- [x] Bloqueio de corte na cidade confirmado pelo jogador inclusive após anoitecer, quando os NPCs não estão visíveis. Corte fora da área urbana confirmado posteriormente pelo jogador; cobertura em diferentes ilhas pode ser verificada em testes complementares.
-- [x] Regeneração após 1h de jogo confirmada.
-- [ ] Confirmar caso específico de atravessar meia-noite.
-- [x] Persistência das árvores cortadas após recarregar o save confirmada.
-- [x] Persistência das lenhas nas caixas confirmada pelo jogador.
-- [ ] Confirmar caso específico de retorno à ilha e ausência de duplicação.
-- [x] Ausência de redução perceptível de FPS confirmada na 0.2.1.
-- [ ] Verificar eventuais interações originais em testes complementares.
+Specific tests still pending at this stage:
+- [x] Player reported 0.2.1 working after installation. Log of this version not yet sent.
+- [x] Filling partially occupied crates and distributing across multiple crates with excess on ground confirmed by player (per-crate test counts not supplied).
+- [x] Town cutting protection confirmed even after dark, when NPCs are not visible. Cutting outside town later confirmed by player; coverage on different islands can be checked in complementary tests.
+- [x] Regrowth after 1 in-game hour confirmed.
+- [ ] Confirm specific case of crossing midnight.
+- [x] Cut-tree persistence after reloading save confirmed.
+- [x] Firewood persistence in crates confirmed by player.
+- [ ] Confirm specific return-to-island and absence-of-duplication cases.
+- [x] No noticeable FPS reduction confirmed in 0.2.1.
+- [ ] Verify any original interactions in complementary tests.
 
-Revisão lexical/estrutural, verificação de Sun.sun.globalTime e da ordem dos hooks de save/load na DLL, e testes de modelo de distribuição e tempo concluídos. Não houve compilação C# real nem execução do jogo neste ambiente. Manter produção variável por porte para etapa futura.
+Lexical/structural review, verification of Sun.sun.globalTime and save/load hook ordering in DLL, and distribution/time model tests completed. No real C# compilation or game execution in this environment. Retain size-dependent yield for future work.
 
-## Ajuste de mensagem — solicitado após teste da 0.2.1 (implementado na 0.2.2)
+## Message adjustment — requested after 0.2.1 tests (implemented in 0.2.2)
 
-- [x] Trocar a dica contextual de bloqueio de "Too close to NPC" por "No tree cutting in town" (ou texto semelhante aprovado). Trocar também notificações ao iniciar e concluir o corte por "Tree cutting is prohibited within town limits." Manter a mensagem técnica de distância somente no log. O jogador confirmou que a regra atual impediu o corte mesmo à noite, quando os NPCs haviam se retirado, comportamento desejado para proteção urbana. Não alterar o mecanismo MinNpcDistance nem presumir limites administrativos reais: trata-se de uma aproximação da área urbana por NPCs. Não criar nova versão sem autorização.
+- [x] Replace contextual restriction hint "Too close to NPC" with "No tree cutting in town" (or similar approved text). Also replace notifications at cutting start and finish with "Tree cutting is prohibited within town limits." Retain technical distance message only in log. Player confirmed current rule prevented cutting even at night, when NPCs had gone away, desired behavior for town protection. Do not change MinNpcDistance mechanism or assume actual administrative boundaries: NPCs approximate the town area. No new version without authorization.
 
-## Regeneração discreta — solicitada após 0.2.1 (implementada na 0.2.2)
+## Discreet regrowth — requested after 0.2.1 (implemented in 0.2.2)
 
-- [x] Evitar reaparecimento das árvores diante do jogador. Regra aprovada para teste: o prazo RegrowHours torna a árvore elegível, mas a regeneração visual na cena carregada só ocorre quando (1) prazo cumprido, (2) distância mínima significativamente maior do jogador (o usuário rejeitou 30 m e sugeriu 200–500 m; 200 m aprovado para teste, ajustável posteriormente para 500 m ou outro valor; parâmetro RegrowMinPlayerDistance, em metros), (3) o volume aproximado da árvore está fora do campo de visão da câmera. Usar teste conservador do frustum com os limites originais da árvore, inclusive se o tronco/folhagem estiver parcialmente visível; não exigir raycast de oclusão para esta etapa. Na ausência de câmera/posição do jogador válida, aguardar. Manter o estado cortado e seu registro persistente enquanto o jogador estiver perto ou olhando, mesmo depois de vencido; nunca liberar novo corte antes da regeneração efetiva. Árvores cuja ilha esteja realmente descarregada podem reaparecer naturalmente ao retornar após o prazo; verificar diferenças entre descarregamento e ocultação pelo sistema de cenário. Considerar a interação com salvar/carregar: manter registros de regeneração adiada, sem produzir lenha ao restaurar o estado. Testar olhando para a árvore, olhando para o lado a curta distância, afastando-se sem olhar e ao voltar à ilha. Não criar nova versão até aprovação expressa.
+- [x] Avoid trees reappearing in front of player. Rule approved for testing: RegrowHours makes the tree eligible, but visual regrowth in a loaded scene only occurs when (1) interval elapsed, (2) significantly larger minimum distance from player (user rejected 30 m and suggested 200–500 m; 200 m approved for testing, adjustable later to 500 m or another value; RegrowMinPlayerDistance, in meters), (3) approximate tree volume outside camera field of view. Use conservative frustum test with original tree bounds, including partially visible trunk/foliage; no occlusion raycast required at this stage. If camera/player position is invalid, wait. Keep cut state and persistent record while player is nearby or looking even after expiry; never permit another cut before actual regrowth. Trees on genuinely unloaded islands may naturally reappear on return after interval; verify difference between unloading and scenery system hiding. Consider save/load: preserve deferred regrowth records without spawning wood when restoring state. Test looking at the tree, looking away at short range, moving away without looking and returning to island. Do not create a new version until expressly approved.
 
-## Checklist interativo — resultados enviados pelo jogador (0.2.1)
+## Interactive checklist — results submitted by player (0.2.1)
 
-- [x] Produção de 20 lenhas por árvore
-- [x] Preenchimento de caixas parcialmente ocupadas
-- [x] Distribuição entre múltiplas caixas e excedente no chão
-- [x] Regeneração após uma hora de jogo
-- [x] Persistência das árvores cortadas após recarregar o save
-- [x] Persistência da lenha dentro das caixas
-- [x] Utilização da lenha nos fogões
-- [x] Corte permitido fora da área urbana protegida
-- [x] Ausência de redução perceptível de FPS na 0.2.1
+- [x] 20 pieces of firewood per tree
+- [x] Filling partially occupied crates
+- [x] Distribution across multiple crates and excess on ground
+- [x] Regrowth after one in-game hour
+- [x] Cut-tree persistence after reloading save
+- [x] Firewood persistence in crates
+- [x] Firewood usable in stoves
+- [x] Cutting permitted outside protected town area
+- [x] No noticeable FPS reduction in 0.2.1
 
-Observações: nenhuma. Segunda submissão do checklist confirmou os quatro itens restantes; 9/9 concluídos, preservando as cinco confirmações anteriores. Nenhuma nova versão criada, conforme solicitação expressa.
+Notes: none. Second checklist submission confirmed the four remaining items; 9/9 completed, preserving previous five confirmations. No new version created, as expressly requested.
 
-## Conversão de itens em lenha a bordo — histórico da solicitação
+## Conversion of items into firewood aboard — request history
 
-- [ ] Suporte a lumber, logs e barril de sal vazio, inclusive dentro do barco; proposta a discutir antes de criar nova versão. A restrição de área urbana MinNpcDistance continua exclusiva do corte de árvores, não da madeira já comprada/propriedade do jogador.
-- Investigação na Assembly-CSharp.dll fornecida: ShipItem.firewoodAmount é campo público inteiro, e ShipItemAxe.CanChop(ShipItem) exige item vendido (sold) e firewoodAmount positivo. A função nativa ChopItem usa firewoodAmount para instanciar lenha, registra-a no save e chama ShipItem.DestroyItem. Já checa ShipItemSalt.amount para bloquear barris de sal não vazios. Player(6).log identifica o barril de sal como prefab 385, salt barrel(Clone). Rendimento aprovado de 3 lenhas por barril de sal vazio, devido ao porte menor; o prefab deve ser validado também pelo tipo ShipItemSalt e pelo nome.
-- Lumber e logs: nomes/índices exatos não encontrados nos logs fornecidos; chip log (92/93) é instrumento de navegação, não madeira. Obter lista de prefabs de madeira via PrefabsDirectory.directory em diagnóstico restrito (nomes, índices, ShipItem.name, firewoodAmount, massa, Good e componentes) ou solicitar Player.log gerado ao recarregar save com lumber e logs já comprados. Não habilitar corte de qualquer objeto contendo simplesmente a palavra log, nem de instrumentos, peças estruturais, carga de missão, itens não comprados ou recipientes cheios. Confirmar Good.GetMissionIndex < 0 para carga comercial sem missão caso haja componente Good; a DLL confirma que RegisterAsMissionless define -1.
-- Preferência técnica: reutilizar o mecanismo nativo do machado habilitando apenas os prefabs/instâncias identificados para rendimento configurável; preservar as validações e as ações normais. A função original também verifica ItemRigidbody.GetBody().velocity com Vector3.zero; testar se corta dentro de barco em movimento. Caso a verificação impeça o uso a bordo, estudar velocidade relativa ao convés/estado de attachment apenas para os novos itens, sem desativar a proteção global. Garantir registro dos itens de lenha, posição segura dentro do barco e consumo único do objeto original, sem duplicação ao recarregar.
-- Rendimento aprovado: barril de sal vazio = 3 lenhas (pequeno). Rendimento provisório para discussão, não aprovado: lumber 12, logs 20; ajustar após identificar tamanho dos itens. A possibilidade de usar caixas próximas para armazenar lenha dos novos itens pode ser discutida.
+- [ ] Support lumber, logs and empty salt barrels, including aboard boats; proposal to discuss before creating a new version. Town-area MinNpcDistance restriction remains exclusive to trees, not already purchased/player-owned wood.
+- Investigation of supplied Assembly-CSharp.dll: ShipItem.firewoodAmount is a public integer field, and ShipItemAxe.CanChop(ShipItem) requires a sold item and positive firewoodAmount. Native ChopItem uses firewoodAmount to instantiate firewood, registers it in save and calls ShipItem.DestroyItem. It already checks ShipItemSalt.amount to block nonempty salt barrels. Player(6).log identifies salt barrel prefab 385, salt barrel(Clone). Approved yield 3 pieces for an empty salt barrel due to small size; validate prefab also by ShipItemSalt type and name.
+- Lumber and logs: exact names/indices not found in logs supplied at the time; chip log (92/93) is a navigation instrument, not wood. Obtain list of wood prefabs via PrefabsDirectory.directory with limited diagnostics (names, indices, ShipItem.name, firewoodAmount, mass, Good and components) or request Player.log generated on loading a save with already purchased lumber and logs. Do not allow cutting any object simply containing the word log, instruments, structural components, mission cargo, unpurchased items or full containers. Confirm Good.GetMissionIndex < 0 for missionless commercial cargo with a Good component; DLL confirms RegisterAsMissionless sets -1.
+- Technical preference: reuse native axe mechanism enabling only identified prefabs/instances for configurable yield; preserve validations and normal actions. Original function also compares ItemRigidbody.GetBody().velocity with Vector3.zero; test cutting on a moving boat. If check prevents use aboard, study deck-relative velocity/attachment state only for new items, without disabling global protection. Ensure firewood registration, safe position within boat and single consumption of original item, without duplication on reload.
+- Approved yield: empty salt barrel = 3 pieces (small). Provisional yields for discussion, not approved: lumber 12, logs 20; adjust after identifying sizes. Using nearby crates to store firewood from new items can be discussed.
 
-Nenhuma alteração no código nem nova versão nesta etapa; aguardar autorização expressa.
+No code changes or new version at this stage; await express authorization.
 
+## Version 0.2.2 — authorized implementation (30 December 2026)
 
-## Versão 0.2.2 — implementação autorizada (30/12/2026)
+Express authorization: "I don't have a save with the log item. This Player.log has lumber. After reading the log, let's implement what is possible."
 
-Autorização expressa: "Não tenho save com o item log. Esse Player.log tem lumber. Depois de ler o log, vamos implementar o que for possível".
+- Player(7).log confirmed prefab **217 (47) lumber(Clone)**, salt barrel 385 and chip log M/E instruments (92/93, excluded). Log configuration: WoodPerTree=20, MinNpcDistance=200, RegrowHours=1, CrateSearchRadius=2, persistence and hint enabled. Preserve preferences, no new migration.
+- New message and discreet regrowth implemented: configurable minimum distance 200 m, mesh volume outside frustum, game clock; pending records preserved after expiry and across save/reload. Absent islands: check anchor distance and loading state before clearing expired records. Merely disabled islands remain registered. No firewood generated during regrowth.
+- New settings: [CargoWoodcutting] WoodPerLumber=12 (provisional), WoodPerLogs=20 (provisional), WoodPerEmptySaltBarrel=3 (approved); zero disables item extension. [Woodcutting] RegrowMinPlayerDistance=200. MinNpcDistance remains as configured by player.
+- Cutting via native CanChop/ChopItem, temporary firewoodAmount change only during ChopItem; no permanent prefab changes. Sale/ownership, outside crates, missionless cargo and empty barrel checked. Native movement validations preserved. Crate mechanism not used for new items.
+- Catalog diagnostic log records names, indices, components and native yield. Enables logs only with exact name logs/wood logs and verified components; singular log is diagnostic only. Does not claim logs prefab was found before execution.
 
-- Player(7).log confirmou o prefab **217 (47) lumber(Clone)**, barril de sal 385 e instrumentos chip log M/E (92/93, excluídos). Configuração no log: WoodPerTree=20, MinNpcDistance=200, RegrowHours=1, CrateSearchRadius=2, persistência e dica ativadas. Preservar as preferências, sem nova migração.
-- Nova mensagem e regeneração discreta implementadas: distância mínima configurável 200m, volume das malhas fora do frustum, relógio de jogo; registros pendentes preservados após prazo e ao salvar/recarregar. Ilhas ausentes: verificar distância de âncora e estado de carregamento antes de liberar registros vencidos. Ilhas apenas desativadas continuam registradas. Nenhuma lenha gerada na regeneração.
-- Novas configurações: [CargoWoodcutting] WoodPerLumber=12 (provisório), WoodPerLogs=20 (provisório), WoodPerEmptySaltBarrel=3 (aprovado); zero desativa a extensão do item. [Woodcutting] RegrowMinPlayerDistance=200. MinNpcDistance permanece o configurado pelo jogador.
-- Corte via CanChop/ChopItem nativos, mudança temporária de firewoodAmount somente durante ChopItem; sem alterar permanentemente prefabs. Venda/propriedade, fora de caixas, carga sem missão e barril vazio verificados. Validações de movimento nativas preservadas. Não é usado o mecanismo de caixas para os novos itens.
-- Log de diagnóstico do catálogo registra nomes, índices, componentes e rendimento nativo. Habilita logs apenas se houver nome exato logs/wood logs e componentes verificados; nome singular log é apenas diagnóstico. Não se afirma que o prefab logs foi encontrado antes da execução.
+### Interactive checklist — results submitted by player (0.2.2)
 
-### Checklist interativo — resultados enviados pelo jogador (0.2.2)
+**9/15 confirmed (60%); 6/15 unconfirmed.** Unconfirmed means awaiting confirmation, not necessarily failure.
 
-**9/15 confirmados (60%); 6/15 não confirmados.** Não confirmado significa pendência de confirmação, não necessariamente falha.
+- [x] Compilation and startup without errors
+- [x] Lumber produces 12 pieces
+- [x] Empty salt barrel produces 3 pieces
+- [x] Full salt barrel cannot be cut
+- [x] Cutting wood aboard a stationary boat
+- [x] Cutting wood aboard while sailing
+- [x] Firewood generated aboard remains after reloading save
+- [x] New town-protection message
+- [ ] Tree does not regrow with player closer than 200 m
+- [ ] Tree does not regrow within field of view
+- [ ] Regrowth outside field of view and beyond 200 m
+- [ ] Persistence of deferred regrowth
+- [ ] Regrowth on return to island
+- [ ] Cutting logs produces 20 pieces
+- [x] No noticeable FPS reduction
 
-- [x] Compilação e inicialização sem erros
-- [x] Lumber produz 12 lenhas
-- [x] Barril de sal vazio produz 3 lenhas
-- [x] Barril de sal cheio não pode ser cortado
-- [x] Corte de madeira a bordo com barco parado
-- [x] Corte de madeira a bordo durante a navegação
-- [x] Lenha gerada a bordo permanece após recarregar o save
-- [x] Nova mensagem de proteção urbana
-- [ ] Árvore não regenera com jogador a menos de 200 m
-- [ ] Árvore não regenera dentro do campo visual
-- [ ] Regeneração fora do campo visual e após 200 m
-- [ ] Persistência da regeneração adiada
-- [ ] Regeneração ao retornar à ilha
-- [ ] Corte de logs produz 20 lenhas
-- [x] Ausência de redução perceptível de FPS
+Player observation: "A tree's collision box did not prevent me from dropping the axe inside the trunk, but the collision box prevented me from retrieving it. Is there a way to stop the player from moving the axe into the tree?"
 
-Observação do jogador: "A caixa de colisão de uma árvore não impediu que eu largasse o machado dentro do tronco da arvore, mas a caixa de colisão impediu que eu o recuperasse. Tem como não deixar o player entrar com o machado na árvore?".
+Recorded as a new technical outstanding axe collision/release issue, without changing code. Preferred solution is to investigate held-axe behavior and overlap validation before release while retaining original controls. Evaluate prevention of axe penetration, if feasible, without interfering with cutting animation.
 
-Registrado como nova pendência técnica de colisão/soltura do machado, sem alteração de código. A solução preferencial é investigar o comportamento do machado segurado e uma validação de sobreposição antes da soltura, mantendo os controles originais. Avaliar prevenção de penetração do machado, se viável, sem interferir na animação do corte.
+### Complementary tests of 0.2.2 (outside the 15 checklist items)
 
-### Testes complementares da 0.2.2 (fora dos 15 do checklist)
+- [ ] Confirm town message specifically at night if necessary; nighttime protection itself already confirmed in 0.2.1.
+- [x] Logs diagnostic obtained in Player(8).log: prefab 205 recognized by 0.2.2; actual cutting remains pending.
+- [x] Use of firewood generated aboard: player confirmed stove consumption.
+- [x] Original lumber consumption: player confirmed cargo disappearance after cutting.
+- [ ] No duplication: player did not confirm; verify firewood count and that cargo does not reappear after saving/reloading.
+- [ ] Confirm 1-hour interval combined with distance and visibility, including across midnight.
+- [ ] Additional regression: yield 20, crates, trees with/without colliders and other native cuttable items. FPS and compilation already confirmed in 0.2.2.
+- [ ] Confirm final lumber/log yields and town/regrowth parameters.
 
-- [ ] Confirmar funcionamento da mensagem urbana especificamente à noite, se necessário; o bloqueio noturno em si já foi confirmado na 0.2.1.
-- [x] Diagnóstico de logs obtido no Player(8).log: prefab 205 reconhecido pela 0.2.2; corte efetivo permanece pendente.
-- [x] Uso da lenha gerada a bordo: jogador confirmou consumo no fogão.
-- [x] Consumo do lumber original: jogador confirmou que a carga desapareceu após o corte.
-- [ ] Ausência de duplicação: jogador não confirmou; verificar a contagem de lenhas e que a carga não reaparece após salvar/recarregar.
-- [ ] Confirmar prazo de 1h combinado com distância e visibilidade, inclusive atravessando a meia-noite.
-- [ ] Regressão adicional: produção de 20, caixas, árvores com/sem collider e demais itens do corte nativo. FPS e compilação já confirmados na 0.2.2.
-- [ ] Confirmar valores definitivos de lumber e logs e parâmetros urbanos/regeneração.
+All nine confirmed results of 0.2.1 remain valid and preserved for that version. 0.2.2 was compiled and tested by player, with nine confirmations to date. The collision observation is new; do not convert any of the six unconfirmed items into a failure. No new version was created or code modified at this stage. Await new results, proposals and express authorization before creating another version.
 
-Os nove resultados confirmados da 0.2.1 permanecem válidos e preservados para aquela versão. A 0.2.2 foi compilada e testada pelo jogador, com nove confirmações até agora. A observação de colisão é nova; não converter nenhum dos seis itens não confirmados em falha. Nenhuma nova versão foi criada nem código modificado. Aguardar novos resultados, discussão de propostas e autorização expressa antes de criar outra versão.
+### Player configuration adjustment (30 December 2026)
 
+The player said: "I changed the .cfg minimum NPC distance to 50 m; greater than that prevented cutting trees." Record MinNpcDistance = 50 m as current test setting, separately from RegrowMinPlayerDistance = 200 m. No change to code, package or confirmed results; retain the 9/15 checklist in 0.2.2 and 9/9 in 0.2.1.
 
-### Ajuste de configuração pelo jogador (30/12/2026)
+### Player(8).log — diagnostics and default yield (30 December 2026)
 
-O jogador informou: "Eu alterei o .cfg para distancia minima dos npcs para 50m, maior que isso impediu de cortar as arvores". Registrar MinNpcDistance = 50 m como configuração de teste vigente, separadamente de RegrowMinPlayerDistance = 200 m. Nenhuma alteração no código, no pacote ou nos resultados confirmados; manter o checklist de 9/15 da 0.2.2 e 9/9 da 0.2.1.
+- Express player decision: WoodPerTree = 20 by default until eventual implementation of yield varying with tree size. 0.2.2 already uses 20 as default; no change needed.
+- Startup line confirms 0.2.2, WoodPerTree=20, NPC distance=50, regrow hours=1.00, crate radius=2, persistence=True, hint=True, regrow min player distance=200, off-screen required=True, cargo cutting=True, lumber=12, logs=20, empty salt barrel=3.
+- Diagnostics confirm prefab **205 (35) logs**, ShipItem=True, Good=True, SaveablePrefab=True, native wood=0, verified logs candidate=True. Existing extension recognizes prefab; no new version needed to enable it. Logs cutting test (20 pieces), onboard/save behavior and definitive yield not yet confirmed for logs. Prefabs 217 (47) lumber and 385 salt barrel confirmed again; chip log M/E 92/93 excluded.
+- Loaded save had 0 cut-tree records (slot 2, day 382, hour 13.544), and no cutting/regrowth operations recorded this session. No evidence to mark the five regrowth tests confirmed.
+- NullReferenceException found in game routines (EconomyUI, CurrencyExchangeUI, GPButtonSteeringWheel and destruction of chip logs/rods), plus Fatal message from ISA RainCollector. No direct evidence Woodcutting caused them; do not claim absence of general game errors. No specific record of axe stuck in trunk located.
+- Preserve 9/15 confirmations in 0.2.2 and 9/9 in 0.2.1. Axe collision issue remains. Only further diagnostics and approved setting recorded; no code change or new version at this stage.
 
+### Complementary onboard firewood tests — player confirmation
 
-### Player(8).log — diagnóstico e rendimento padrão (30/12/2026)
-
-- Decisão expressa do jogador: WoodPerTree = 20 por padrão, até eventual implementação de rendimento variando com o tamanho da árvore. O código da 0.2.2 já usa 20 como padrão; nenhuma alteração necessária.
-- Linha de inicialização confirma 0.2.2, WoodPerTree=20, NPC distance=50, regrow hours=1.00, crate radius=2, persistence=True, hint=True, regrow min player distance=200, off-screen required=True, cargo cutting=True, lumber=12, logs=20, empty salt barrel=3.
-- Diagnóstico confirma prefab **205 (35) logs**, ShipItem=True, Good=True, SaveablePrefab=True, native wood=0, verified logs candidate=True. A extensão existente reconhece o prefab, sem necessidade de nova versão para habilitação. O teste de corte de logs (20 lenhas), a bordo/salvamento e o valor definitivo de rendimento ainda não foram confirmados para logs. Prefab 217 (47) lumber e 385 salt barrel confirmados novamente; chip log M/E 92/93 excluídos.
-- O save carregado tinha 0 registros de árvores cortadas (slot 2, dia 382, hora 13.544), e não há registros de operações de corte/regeneração nesta sessão. Não há evidência para marcar os cinco testes de regeneração como confirmados.
-- Foram encontradas NullReferenceException em rotinas do jogo (EconomyUI, CurrencyExchangeUI, GPButtonSteeringWheel e destruição de chip logs/varas), além de mensagem Fatal do ISA RainCollector. Não há evidência direta de que sejam causadas pelo Woodcutting; não afirmar ausência de erros gerais do jogo. Nenhum registro específico do machado preso no tronco localizado.
-- Preservar 9/15 confirmações da 0.2.2 e 9/9 da 0.2.1. Pendência de colisão do machado permanece. Somente diagnóstico adicional e configuração aprovada registrados; sem alteração do código ou nova versão.
-
-
-### Testes complementares de lenha a bordo — confirmação do jogador
-
-- CONFIRMADO: a lenha gerada a bordo foi consumida no fogão.
-- CONFIRMADO: a carga original lumber desapareceu após o corte.
-- NÃO CONFIRMADO: ausência de duplicação. Não afirmar que a carga ou lenha jamais duplica ao recarregar até realizar o teste específico. A ausência de confirmação não é evidência de uma duplicação.
-- Manter 9/15 confirmações no checklist principal da 0.2.2 e 9/9 da 0.2.1; estas são confirmações complementares. Nenhuma nova versão criada.
+- CONFIRMED: firewood generated aboard was consumed in stove.
+- CONFIRMED: original lumber cargo disappeared after cutting.
+- UNCONFIRMED: absence of duplication. Do not claim cargo or firewood can never duplicate after reload until specifically tested. Lack of confirmation is not evidence of duplication.
+- Retain 9/15 confirmations in the main 0.2.2 checklist and 9/9 in 0.2.1; these are complementary confirmations. No new version created at this stage.

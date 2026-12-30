@@ -1,7 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-echo Sailwind Woodcutting v0.2.2 - experimental
+echo Sailwind Woodcutting v0.2.3 - experimental
 echo This script compiles the supplied source locally; no downloads.
 echo.
 set "GAME=C:\Program Files (x86)\Steam\steamapps\common\Sailwind"
@@ -61,7 +61,7 @@ if not exist "build\SailwindWoodcutting.dll" (
 echo.
 echo Compilation succeeded. Close Sailwind before installing.
 echo Destination: "%GAME%\BepInEx\plugins\SailwindWoodcutting\"
-choice /c SN /n /m "Install the compiled mod now? [S=Yes, N=No] "
+choice /c YN /n /m "Install the compiled mod now? [Y=Yes, N=No] "
 if errorlevel 2 goto manual
 if not exist "%GAME%\BepInEx\plugins\SailwindWoodcutting" mkdir "%GAME%\BepInEx\plugins\SailwindWoodcutting"
 if exist "%GAME%\BepInEx\plugins\SailwindWoodcutting\SailwindWoodcutting.dll" (
@@ -73,7 +73,7 @@ if errorlevel 1 (
     goto manual
 )
 echo.
-echo INSTALLATION SUCCEEDED. Check for Loading [Sailwind Woodcutting 0.2.2] in the BepInEx log.
+echo INSTALLATION SUCCEEDED. Check for Loading [Sailwind Woodcutting 0.2.3] in the BepInEx log.
 pause
 exit /b 0
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.3 — source update, validation pending
+
+- Changed the default `RegrowHours` from 1 to 168 in-game hours (seven days). Existing configuration values are preserved; set 168 manually when upgrading from the test configuration.
+- Updated the plugin version and startup banner to 0.2.3. No other gameplay logic or migration behavior changed.
+- Translated the project TODO and installation guide into English; the build script now uses Y/N for its installation prompt. Preserved historical test results and outstanding tasks.
+- Compilation and runtime verification of 0.2.3 are pending. No DLL or pre-release is published without a successful verified build.
+
 ## 0.2.2 — development/testing
 
 - Added the town-oriented cutting restriction text.

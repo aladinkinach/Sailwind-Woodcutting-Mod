@@ -2,7 +2,7 @@
 
 An experimental, unofficial BepInEx mod for Sailwind that lets players harvest firewood from trees and convert selected wooden cargo into firewood aboard their boats.
 
-**Current development version:** 0.2.2. This is a private development repository, not a public release. The source and build script are the exact files from the 0.2.2 test package. No Sailwind game assemblies, assets, or personal saves are included.
+**Current development version:** 0.2.3 (source update; compilation and in-game validation pending). This is a private development repository, not a public release. Version 0.2.3 is based on the tested 0.2.2 source, with only the version and default regrowth interval changed. No Sailwind game assemblies, assets, or personal saves are included.
 
 ## Features
 
@@ -23,19 +23,19 @@ An experimental, unofficial BepInEx mod for Sailwind that lets players harvest f
 1. Close Sailwind and back up your save and existing mod configuration.
 2. Download or clone the repository into a new writable directory outside the game's plugins folder.
 3. Run `Compilar-e-instalar.cmd`. If prompted, enter the path to your Sailwind installation. The script performs a local compilation and downloads nothing.
-4. After a successful compilation, select **S** to install or **N** to keep the compiled DLL for manual installation.
-5. Start Sailwind and confirm that the BepInEx log contains `Loading [Sailwind Woodcutting 0.2.2]` and `Ready 0.2.2`.
+4. After a successful compilation, select **Y** to install or **N** to keep the compiled DLL for manual installation.
+5. Start Sailwind and confirm that the BepInEx log contains `Loading [Sailwind Woodcutting 0.2.3]` and `Ready 0.2.3`.
 
-The script builds `build/SailwindWoodcutting.dll` and installs it into `BepInEx/plugins/SailwindWoodcutting/`. Keep only one copy of the mod DLL in the plugins tree. If compilation fails, the previous installed DLL is not replaced. See the original Portuguese test-package guide, [LEIA-ME.txt](LEIA-ME.txt), and the current development notes below for later test results.
+The script builds `build/SailwindWoodcutting.dll` and installs it into `BepInEx/plugins/SailwindWoodcutting/`. Keep only one copy of the mod DLL in the plugins tree. If compilation fails, the previous installed DLL is not replaced. See the English installation and testing guide, [LEIA-ME.txt](LEIA-ME.txt), and the current development notes below for later test results.
 
 ## Configuration
 
-After running the mod, edit `BepInEx/config/local.aladin.sailwind.woodcutting.cfg` with the game closed. Existing user settings are preserved by 0.2.2.
+After running the mod, edit `BepInEx/config/local.aladin.sailwind.woodcutting.cfg` with the game closed. Existing user settings are preserved by 0.2.3.
 
 | Section | Setting | Default | Meaning |
 | --- | --- | ---: | --- |
 | Woodcutting | WoodPerTree | 20 | Firewood pieces per tree |
-| Woodcutting | RegrowHours | 1 | In-game hours; deliberately short for testing |
+| Woodcutting | RegrowHours | 168 | In-game hours (seven in-game days); use 1 for testing |
 | Woodcutting | RegrowMinPlayerDistance | 200 | Minimum distance in metres for visible-tree regrowth; the tree must also be off-screen |
 | Woodcutting | MinNpcDistance | 50 | Minimum distance in metres from an NPC when cutting trees; 0 disables the restriction |
 | Woodcutting | CrateSearchRadius | 2 | Radius in metres for automatic crate filling |
@@ -48,9 +48,11 @@ After running the mod, edit `BepInEx/config/local.aladin.sailwind.woodcutting.cf
 | CargoWoodcutting | WoodPerLogs | 20 | Provisional firewood yield; cutting test pending |
 | CargoWoodcutting | WoodPerEmptySaltBarrel | 3 | Firewood yield from an empty salt barrel |
 
-The test configuration currently uses 50 m for town protection, 200 m for discreet regrowth, and one in-game hour of regrowth time. Seven in-game days correspond to 168 hours; the final production interval remains to be decided. The internal ConfigRevision is not intended for manual editing.
+The default is now seven in-game days (168 hours). Existing configuration files retain their previous values: if upgrading from the one-hour test configuration, close the game and set `RegrowHours = 168` manually. You can still set 1 for accelerated testing. The 50 m NPC distance and 200 m regrowth distance are unchanged. The internal ConfigRevision is not intended for manual editing.
 
 ## Test status and known issues
+
+- Version 0.2.3: compilation, startup and regression testing are pending. No binary is provided until a successful build is verified.
 
 - Version 0.2.1: all nine primary tests confirmed.
 - Version 0.2.2: nine of fifteen primary tests confirmed, including compilation, lumber and empty salt barrel yields, full salt barrel protection, cutting cargo aboard a stationary and moving boat, firewood persistence, the town-protection message and no noticeable FPS reduction in the reported tests.
