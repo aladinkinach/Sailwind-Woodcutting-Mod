@@ -1,5 +1,7 @@
 # Sailwind Woodcutting
 
+![Sailwind Woodcutting Mod — promotional artwork](sailwind-woodcutting.jpg)
+
 An experimental, unofficial BepInEx mod for Sailwind that lets players harvest firewood from trees and convert selected wooden cargo into firewood aboard their boats.
 
 **Current release:** [v0.2.3 (experimental pre-release)](https://github.com/aladinkinach/Sailwind-Woodcutting-Mod/releases/tag/v0.2.3). Compilation and initial in-game checks passed; further tests are pending. Version 0.2.3 is based on the tested 0.2.2 source, with only the version and default regrowth interval changed. This public repository contains the mod source, documentation and verified DLL. No Sailwind game assemblies, assets, or personal saves are included.
